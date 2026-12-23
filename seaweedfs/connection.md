@@ -17,3 +17,4 @@
 | S3_BUCKET | pizzaro-files | имя целевого бакета |
 
 AWS_ACCESS_KEY_ID и AWS_SECRET_ACCESS_KEY для media-service берутся из pizzaro-s3-files, для PostgreSQL из pizzaro-s3-backups. Переносите объекты с сохранением ключей и переключайте настройки после сверки содержимого.
+Пример для поля env контейнера приложения — [media-env.yaml](media-env.yaml). Это фрагмент конфигурации.
