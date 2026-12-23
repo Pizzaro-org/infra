@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bootstrap local Vault and import only ghcr.io Docker auth. Run from project root."""
+import argparse
 import base64
 import http.client
 import json
@@ -153,6 +154,11 @@ def main():
         forward.wait(timeout=10)
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(allow_abbrev=False, description="Bootstrap Vault and optionally import GHCR credentials.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--import-ghcr", action="store_true", help="Import the configured GHCR credential")
+    mode.add_argument("--manual-ghcr", action="store_true", help="Prompt securely for a GHCR credential")
+    parser.parse_args()
     try:
         main()
     except Exception:
