@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  ingressClassName: haproxy
+  tls:
+    - hosts:
+        - argocd.pizzaro.localhost
+      secretName: argocd-ingress-tls
+  rules:
+    - host: argocd.pizzaro.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80

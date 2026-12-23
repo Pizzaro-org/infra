@@ -50,6 +50,11 @@ for name in catalog-service order-service user-service auth-service notification
     fi
   fi
   load_image "$image"
-  h upgrade --install "$name" "$chart" -f "$values" --wait --timeout 180s
+  managed=$(kubectl --context kind-pizzaro -n argocd get application "$name" --ignore-not-found -o name)
+  if [[ -n "$managed" ]]; then
+    echo "Skipping Helm upgrade for $name (managed by Argo CD)"
+  else
+    h upgrade --install "$name" "$chart" -f "$values" --wait --timeout 180s
+  fi
 done
 bash infra/haproxy/access.sh

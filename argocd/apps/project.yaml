@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: pizzaro
+  namespace: argocd
+spec:
+  description: Pizzaro application deployments
+  sourceRepos:
+    - https://github.com/Pizzaro-org/application-chart.git
+    - https://github.com/Pizzaro-org/auth-service.git
+    - https://github.com/Pizzaro-org/catalog-service.git
+    - https://github.com/Pizzaro-org/user-service.git
+    - https://github.com/Pizzaro-org/order-service.git
+    - https://github.com/Pizzaro-org/notification-service.git
+    - https://github.com/Pizzaro-org/media-service.git
+    - https://github.com/Pizzaro-org/frontend.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: pizzaro
+  clusterResourceBlacklist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: ""
+      kind: Service
