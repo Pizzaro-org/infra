@@ -5,7 +5,7 @@ injector:
 csi:
   enabled: false
 ui:
-  enabled: false
+  enabled: true
 server:
   image:
     repository: hashicorp/vault
@@ -26,7 +26,7 @@ server:
   standalone:
     enabled: true
     config: |
-      ui = false
+      ui = true
       listener "tcp" {
         address = "[::]:8200"
         cluster_address = "[::]:8201"
