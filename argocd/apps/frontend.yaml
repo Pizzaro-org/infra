@@ -10,10 +10,13 @@ spec:
     namespace: pizzaro
   sources:
     - repoURL: https://github.com/Pizzaro-org/application-chart.git
-      targetRevision: v0.2.0
+      targetRevision: v0.3.0
       path: .
       helm:
         releaseName: frontend
+        valuesObject:
+          imagePullSecrets:
+            - name: ghcr-pull
         valueFiles:
           - $values/values.yaml
     - repoURL: https://github.com/Pizzaro-org/frontend.git

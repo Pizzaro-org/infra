@@ -7,7 +7,7 @@ load_image() {
   docker save --platform linux/amd64 "$1" | docker exec -i pizzaro-control-plane ctr -n k8s.io images import --platform linux/amd64 -
 }
 
-version=0.2.0
+version=0.3.0
 cache="$PWD/.pizzaro-cache"
 mkdir -p "$cache"
 chart="$cache/application-$version.tgz"
@@ -19,7 +19,7 @@ if [[ ! -f "$chart" ]]; then
   fi
   "$gh" release download "v$version" --repo Pizzaro-org/application-chart --pattern "application-$version.tgz" --dir "$cache"
 fi
-echo "188d4f86bc36ae80813c4c010c0aea5cdbaa0a59aab3bd2f3d914f0a74fb2471  $chart" | sha256sum -c -
+echo "964f8c9fba981732aae6b8fc704cd3c83ff4aef2b2261ce06c896a27593c6319  $chart" | sha256sum -c -
 k get node pizzaro-control-plane >/dev/null
 bash infra/haproxy/install.sh
 k wait cluster/pizzaro-postgres --for=condition=Ready --timeout=180s
