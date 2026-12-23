@@ -38,16 +38,24 @@ for name in catalog-service order-service user-service auth-service notification
   dir=$name
   values="$dir/values.yaml"
   image=$(awk '/^image:/{print $2}' "$values")
-  rev=${image##*:}
-  [[ "$image" == "pizzaro/$name:"* && "$rev" =~ ^[0-9a-f]{12}$ ]]
-  git -C "$dir" merge-base --is-ancestor "$rev" HEAD
   h template "$name" "$chart" -f "$values" >/dev/null
-  if ! docker image inspect "$image" >/dev/null 2>&1; then
-    if [[ "$name" == frontend ]]; then
-      git -C "$dir" archive "$rev:frontend" | docker build -t "$image" -f .Dockerfile -
-    else
-      git -C "$dir" archive "$rev" | docker build -t "$image" -
+  if [[ "$image" == "pizzaro/$name:"* && "${image##*:}" =~ ^[0-9a-f]{12}$ ]]; then
+    rev=${image##*:}
+    git -C "$dir" merge-base --is-ancestor "$rev" HEAD
+    if ! docker image inspect "$image" >/dev/null 2>&1; then
+      if [[ "$name" == frontend ]]; then
+        git -C "$dir" archive "$rev:frontend" | docker build -t "$image" -f .Dockerfile -
+      else
+        git -C "$dir" archive "$rev" | docker build -t "$image" -
+      fi
     fi
+  elif [[ "$image" =~ ^ghcr\.io/pizzaro-org/${name}:sha-[0-9a-f]{40}$ ]]; then
+    if ! docker image inspect "$image" >/dev/null 2>&1; then
+      docker pull --platform linux/amd64 "$image"
+    fi
+  else
+    echo "Unsupported image for $name: $image" >&2
+    exit 1
   fi
   load_image "$image"
   managed=$(kubectl --context kind-pizzaro -n argocd get application "$name" --ignore-not-found -o name)
