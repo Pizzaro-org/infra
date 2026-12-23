@@ -1,0 +1,21 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: users
+  namespace: pizzaro
+spec:
+  name: users
+  owner: users_app
+  cluster:
+    name: pizzaro-postgres
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: auth
+  namespace: pizzaro
+spec:
+  name: auth
+  owner: auth_app
+  cluster:
+    name: pizzaro-postgres
