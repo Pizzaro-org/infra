@@ -18,5 +18,15 @@ spec:
         login: true
         passwordSecret:
           name: orders-db-credentials
+      - name: users_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: users-db-credentials
+      - name: auth_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: auth-db-credentials
   storage:
     size: 5Gi

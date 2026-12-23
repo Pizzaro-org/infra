@@ -15,3 +15,5 @@ create_credentials() {
 
 create_credentials catalog-db-credentials catalog_app
 create_credentials orders-db-credentials orders_app
+create_credentials users-db-credentials users_app
+create_credentials auth-db-credentials auth_app
