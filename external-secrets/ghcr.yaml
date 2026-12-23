@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vault-ghcr
+  namespace: pizzaro
+---
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: vault-ghcr
+  namespace: pizzaro
+spec:
+  provider:
+    vault:
+      server: https://vault.vault.svc:8200
+      path: pizzaro
+      version: v2
+      caProvider:
+        type: ConfigMap
+        name: vault-ghcr-ca
+        key: ca.crt
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: vault-ghcr
+          serviceAccountRef:
+            name: vault-ghcr
+            audiences:
+              - vault
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: ghcr-pull
+  namespace: pizzaro
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: vault-ghcr
+    kind: SecretStore
+  target:
+    name: ghcr-pull
+    template:
+      type: kubernetes.io/dockerconfigjson
+      data:
+        .dockerconfigjson: "{{ .dockerconfigjson }}"
+  data:
+    - secretKey: dockerconfigjson
+      remoteRef:
+        key: registry/ghcr
+        property: dockerconfigjson
