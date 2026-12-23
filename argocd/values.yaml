@@ -1,0 +1,16 @@
+global:
+  domain: argocd.pizzaro.localhost
+configs:
+  params:
+    server.insecure: true
+  cm:
+    users.anonymous.enabled: "false"
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  enabled: false
+server:
+  ingress:
+    enabled: false
