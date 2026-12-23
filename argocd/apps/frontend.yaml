@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend
+  namespace: argocd
+spec:
+  project: pizzaro
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pizzaro
+  sources:
+    - repoURL: https://github.com/Pizzaro-org/application-chart.git
+      targetRevision: v0.2.0
+      path: .
+      helm:
+        releaseName: frontend
+        valueFiles:
+          - $values/values.yaml
+    - repoURL: https://github.com/Pizzaro-org/frontend.git
+      targetRevision: main
+      ref: values
