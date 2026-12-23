@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: orders
+  namespace: pizzaro
+spec:
+  name: orders
+  owner: orders_app
+  cluster:
+    name: pizzaro-postgres

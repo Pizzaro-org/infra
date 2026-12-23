@@ -1,0 +1,22 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pizzaro-postgres
+  namespace: pizzaro
+spec:
+  instances: 1
+  bootstrap:
+    initdb:
+      database: catalog
+      owner: catalog_app
+      secret:
+        name: catalog-db-credentials
+  managed:
+    roles:
+      - name: orders_app
+        ensure: present
+        login: true
+        passwordSecret:
+          name: orders-db-credentials
+  storage:
+    size: 5Gi
