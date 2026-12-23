@@ -1,0 +1,25 @@
+global:
+  seaweedfs:
+    createClusterRole: false
+    automountServiceAccountToken: false
+master:
+  enabled: false
+volume:
+  enabled: false
+filer:
+  enabled: false
+allInOne:
+  enabled: true
+  replicas: 1
+  data:
+    type: persistentVolumeClaim
+    storageClass: standard
+    size: 5Gi
+  s3:
+    enabled: true
+    enableAuth: true
+    existingConfigSecret: seaweedfs-identities
+    mqBroker: "false"
+    createBuckets:
+      - name: pizzaro-files
+      - name: pizzaro-postgres-backups

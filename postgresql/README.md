@@ -8,9 +8,9 @@ After installing CloudNativePG with the Database CRD, create credentials and
 apply the resources from the repository root:
 
 ```bash
-bash infrastructure/postgresql/create-secrets.sh
-kubectl --context kind-pizzaro apply -f infrastructure/postgresql/cluster.yaml
-kubectl --context kind-pizzaro apply -f infrastructure/postgresql/orders-database.yaml
+bash postgresql/create-secrets.sh
+kubectl --context kind-pizzaro apply -f postgresql/cluster.yaml
+kubectl --context kind-pizzaro apply -f postgresql/orders-database.yaml
 kubectl --context kind-pizzaro -n pizzaro wait cluster/pizzaro-postgres --for=condition=Ready --timeout=300s
 kubectl --context kind-pizzaro -n pizzaro get databases.postgresql.cnpg.io orders
 ```
