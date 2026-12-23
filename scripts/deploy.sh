@@ -32,6 +32,7 @@ docker image inspect "$smtp" >/dev/null 2>&1 || docker pull "$smtp"
 load_image "$smtp"
 k apply -f infra/mailpit/deployment.yaml -f infra/mailpit/service.yaml
 k rollout status deploy/mailpit --timeout=120s
+k apply -f infra/mailpit/ingress.yaml
 
 for name in catalog-service order-service user-service auth-service notification-service media-service frontend; do
   dir=$name
@@ -51,3 +52,4 @@ for name in catalog-service order-service user-service auth-service notification
   load_image "$image"
   h upgrade --install "$name" "$chart" -f "$values" --wait --timeout 180s
 done
+bash infra/haproxy/access.sh

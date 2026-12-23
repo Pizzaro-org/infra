@@ -14,7 +14,10 @@ controller:
   pprof:
     enabled: false
   service:
-    type: ClusterIP
+    type: NodePort
+    nodePorts:
+      http: 30080
+      https: 30443
     enablePorts:
       http: true
       https: true
