@@ -1,0 +1,23 @@
+fullnameOverride: haproxy
+controller:
+  replicaCount: 1
+  image:
+    repository: docker.io/haproxytech/kubernetes-ingress
+    tag: "3.4.4"
+    pullPolicy: IfNotPresent
+  ingressClass: haproxy
+  ingressClassResource:
+    name: haproxy
+    default: false
+  prometheus:
+    enabled: false
+  pprof:
+    enabled: false
+  service:
+    type: ClusterIP
+    enablePorts:
+      http: true
+      https: true
+      quic: false
+      stat: false
+      admin: false

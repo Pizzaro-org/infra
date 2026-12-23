@@ -16,3 +16,7 @@ Use the existing Ubuntu Kind cluster `pizzaro` and namespace `pizzaro`. The depl
 The [application chart](https://github.com/Pizzaro-org/application-chart/releases) has its own release cycle. Update the version and archive SHA-256 in dev/deploy.sh together. Each application team owns its values.yaml and pins an image tag to a source commit available in that repository. On a cache miss the script builds that commit using git archive. Use a new tag for every code change.
 
 The local SMTP sink accepts arbitrary SMTP credentials and its UI is private to the development network. Never expose it publicly. Credentials and user accounts are not copied from Compose. There is no default administrator.
+
+## Local HTTP ingress
+
+HAProxy uses the `haproxy` Ingress class for local development only. Access is HTTP on localhost through `dev/access.sh`. The existing Kind cluster has no extraPortMappings, so the script forwards the HAProxy service to port 3100. The frontend domain routes `/` and `/api` to the frontend. Mailpit remains available through its separate local port forward. Go services are not published through ingress.
