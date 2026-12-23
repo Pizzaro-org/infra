@@ -7,7 +7,7 @@ Local development on kind-pizzaro in the existing pizzaro namespace. Run command
 
 ## Local application stack
 
-Use the existing Ubuntu Kind cluster `pizzaro` and namespace `pizzaro`. The deployment script expects an amd64 Docker node named pizzaro-control-plane. Install Docker, kubectl, Helm, GitHub CLI with private repository access, openssl and Python 3. Clone the six service repositories, infra and monolith as siblings. The frontend checkout may be named frontend or monolith.
+Use the existing Ubuntu Kind cluster `pizzaro` and namespace `pizzaro`. The deployment script expects an amd64 Docker node named pizzaro-control-plane. Install Docker, kubectl, Helm, GitHub CLI with private repository access, openssl and Python 3. Clone the six service repositories, infra and [frontend](https://github.com/Pizzaro-org/frontend) as siblings.
 
 1. Prepare CloudNativePG and SeaweedFS using the guides above. Wait until the four database resources are usable (catalog is bootstrapped by the cluster).
 2. Run `bash dev/deploy.sh` from infra. It checks the chart archive digest, initializes empty databases from service migrations, creates missing secrets, starts Mailpit and installs seven Helm releases. Existing application tables are preserved. Later database changes need separate migrations.

@@ -34,7 +34,6 @@ k rollout status deploy/mailpit --timeout=120s
 
 for name in catalog-service order-service user-service auth-service notification-service media-service frontend; do
   dir=$name
-  if [[ "$name" == frontend && ! -f frontend/values.yaml ]]; then dir=monolith; fi
   values="$dir/values.yaml"
   image=$(awk '/^image:/{print $2}' "$values")
   rev=${image##*:}
